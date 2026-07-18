@@ -382,7 +382,7 @@ To sync assets and build the debug APK:
 npx cap sync android
 
 # Run the Gradle build with JDK 21
-$env:JAVA_HOME="C:\Users\hannan\AppData\Local\Java\jdk21"; .\gradlew.bat assembleDebug
+$env:JAVA_HOME="C:\Users\user-name\AppData\Local\Java\jdk21"; .\gradlew.bat assembleDebug
 ```
 The output APK is generated at:
 `android/app/build/outputs/apk/debug/app-debug.apk`
