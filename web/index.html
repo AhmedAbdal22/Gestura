@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ═══════════════════════════════════════════════════════════════
+       GESTURA — Real-time Gesture Recognition
+       Single Page Application (Home · Detect · Learn)
+       Aurora Dark Theme · Multi-Model · 100% Client-Side AI
+       ═══════════════════════════════════════════════════════════════ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GESTURA — Real-time Gesture Recognition</title>
+  <meta name="description" content="GESTURA: Real-time hand gesture and ASL recognition using AI. Multiple model options — runs 100% in your browser with MediaPipe and deep learning." />
+
+  <!-- Theme & PWA -->
+  <meta name="theme-color" content="#0D1117" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GESTURA" />
+
+  <!-- Favicon — 🤟 emoji as data-URI SVG -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤟</text></svg>" />
+
+  <!-- Stylesheet (Google Fonts are imported inside the CSS file) -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- ╔════════════════════════════════════════════════════════════════╗
+       ║  NAVIGATION BAR                                              ║
+       ╚════════════════════════════════════════════════════════════════╝ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container flex-between">
+      <a class="nav-brand" href="#home" aria-label="GESTURA Home">
+        <span class="brand-icon" aria-hidden="true">🤟</span>
+        <span class="brand-text">GES<span class="text-gradient">TURA</span></span>
+      </a>
+      <div class="nav-links" id="navLinks" role="menubar">
+        <a href="#home"   class="nav-link active" data-page="home"   role="menuitem">Home</a>
+        <a href="#detect" class="nav-link"        data-page="detect" role="menuitem">Detect</a>
+        <a href="#learn"  class="nav-link"        data-page="learn"  role="menuitem">Learn</a>
+      </div>
+      <button class="nav-toggle btn-icon" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+        <span class="hamburger"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ╔═══════════════════════════════════════════════════════════════╗
+       ║  PAGE 1 — HOME (Landing)                                     ║
+       ╚═══════════════════════════════════════════════════════════════╝ -->
+  <section id="home" class="page active" aria-label="Home">
+
+    <!-- ── Hero Section ─────────────────────────────────────────── -->
+    <div class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+
+      <!-- Floating decorative emojis -->
+      <div class="floating-emojis" aria-hidden="true">
+        <span class="floating-emoji emoji-1">🤟</span>
+        <span class="floating-emoji emoji-2">✋</span>
+        <span class="floating-emoji emoji-3">👋</span>
+        <span class="floating-emoji emoji-4">🖐️</span>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge">✨ Multi-Model Gesture Recognition</div>
+        <h1 class="hero-title">
+          Sign Language,
+          <br /><span class="text-gradient">Understood.</span>
+        </h1>
+        <p class="hero-subtitle">
+          GESTURA turns your hand gestures into text in real-time.
+          <br />Choose from multiple AI models — all running in your browser.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#detect" class="btn btn-primary btn-lg" data-page="detect">Start Detecting →</a>
+          <a href="#learn"  class="btn btn-secondary btn-lg" data-page="learn">Learn Signs</a>
+        </div>
+
+        <div class="hero-stats" aria-label="Quick stats">
+          <span class="stat-pill">5 AI Models</span>
+          <span class="stat-divider" aria-hidden="true">•</span>
+          <span class="stat-pill">Real-time</span>
+          <span class="stat-divider" aria-hidden="true">•</span>
+          <span class="stat-pill">100% Private</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Features Section ───────────────────────────────────────── -->
+    <div class="section" id="featuresSection">
+      <div class="container">
+        <h2 class="section-title"><span class="text-gradient">Why GESTURA?</span></h2>
+
+        <div class="grid-3">
+          <div class="feature-card" aria-label="Multi-Model feature">
+            <div class="feature-icon" aria-hidden="true">🤖</div>
+            <h3 class="feature-title">Multi-Model AI</h3>
+            <p class="feature-desc">Choose from 5 AI models including Landmark MLP, MediaPipe Gesture, YOLOv8, and more. Swap models live without reloading.</p>
+          </div>
+          <div class="feature-card" aria-label="Real-time Detection feature">
+            <div class="feature-icon" aria-hidden="true">🎯</div>
+            <h3 class="feature-title">Real-time Detection</h3>
+            <p class="feature-desc">MediaPipe tracks 21 hand landmarks at 60fps. Hold a gesture for 1 second to confirm and build words instantly.</p>
+          </div>
+          <div class="feature-card" aria-label="100% Private feature">
+            <div class="feature-icon" aria-hidden="true">🔒</div>
+            <h3 class="feature-title">100% Private</h3>
+            <p class="feature-desc">All inference runs locally in your browser. No video, audio, or data ever leaves your device.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── How It Works Section ──────────────────────────────────── -->
+    <div class="section" id="howItWorksSection">
+      <div class="container">
+        <h2 class="section-title"><span class="text-gradient">How It Works</span></h2>
+
+        <div class="grid-3">
+          <!-- Step 1 -->
+          <div class="step-card">
+            <div class="step-number" aria-hidden="true">1</div>
+            <h3 class="step-title">Show Your Hand</h3>
+            <p class="step-desc">Position your hand in front of the webcam. The AI detects 21 hand landmarks.</p>
+          </div>
+          <!-- Step 2 -->
+          <div class="step-card">
+            <div class="step-number" aria-hidden="true">2</div>
+            <h3 class="step-title">AI Classifies</h3>
+            <p class="step-desc">Our neural network analyzes 63 features from your hand pose to identify the ASL letter.</p>
+          </div>
+          <!-- Step 3 -->
+          <div class="step-card">
+            <div class="step-number" aria-hidden="true">3</div>
+            <h3 class="step-title">Build Words</h3>
+            <p class="step-desc">Hold a letter steady to confirm it. Build words and sentences, then speak them aloud.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Tech Stack Section ────────────────────────────────────── -->
+    <div class="section" id="techSection">
+      <div class="container">
+        <h2 class="section-title"><span class="text-gradient">Built With</span></h2>
+
+        <div class="tech-badges" role="list" aria-label="Technologies used">
+          <span class="tech-badge" role="listitem">MediaPipe</span>
+          <span class="tech-badge" role="listitem">PyTorch</span>
+          <span class="tech-badge" role="listitem">TensorFlow.js</span>
+          <span class="tech-badge" role="listitem">OpenCV</span>
+          <span class="tech-badge" role="listitem">Python</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔═══════════════════════════════════════════════════════════════╗
+       ║  PAGE 2 — DETECT (Live Detection)                            ║
+       ╚═══════════════════════════════════════════════════════════════╝ -->
+  <section id="detect" class="page" aria-label="ASL Detection">
+    <div class="container">
+
+      <!-- Page heading -->
+      <div class="detect-header">
+        <h2 class="section-title"><span class="text-gradient">Live Detection</span></h2>
+        <p class="section-subtitle text-muted">Show your hand to the camera and hold a sign for 1 second to confirm</p>
+      </div>
+
+      <div class="detect-layout">
+
+        <!-- ── Webcam & Text Output (Main Area) ──────────────────── -->
+        <div class="detect-main">
+
+          <!-- Webcam Container -->
+          <div class="webcam-container" id="webcamContainer">
+            <video id="webcamVideo" class="webcam-video" autoplay playsinline muted aria-label="Webcam video feed"></video>
+            <canvas id="webcamCanvas" class="webcam-canvas" aria-hidden="true"></canvas>
+
+            <!-- Placeholder shown when camera is off -->
+            <div class="webcam-placeholder" id="webcamPlaceholder">
+              <div class="placeholder-icon" aria-hidden="true">📷</div>
+              <p>Click "Start Camera" to begin</p>
+            </div>
+
+            <!-- Live status badge -->
+            <div class="webcam-status" id="webcamStatus" role="status" aria-live="polite">
+              <span class="status-indicator" id="statusDot"></span>
+              <span id="statusText">Ready</span>
+            </div>
+          </div>
+
+          <!-- Text Output Panel -->
+          <div class="text-output-panel">
+            <div class="text-output-header">
+              <h3>Text Output</h3>
+              <div class="text-actions">
+                <button class="btn btn-sm btn-secondary" id="btnClear" title="Clear text" aria-label="Clear text output">Clear</button>
+                <button class="btn btn-sm btn-secondary" id="btnCopy" title="Copy text" aria-label="Copy text to clipboard">📋 Copy</button>
+                <button class="btn btn-sm btn-accent" id="btnSpeak" title="Speak text" aria-label="Speak detected text aloud">🔊 Speak</button>
+              </div>
+            </div>
+            <div class="text-output" id="textOutput" role="log" aria-live="polite" aria-label="Detected text output">
+              <span id="outputText"></span><span class="text-cursor" aria-hidden="true"></span>
+            </div>
+            <div class="text-hint">Hold a sign steady for 1 second to confirm it&nbsp;·&nbsp;Space gesture = space&nbsp;·&nbsp;Backspace = delete last</div>
+          </div>
+        </div>
+
+        <!-- ── Sidebar ───────────────────────────────────────────── -->
+        <div class="detect-sidebar">
+
+          <!-- Detected Letter -->
+          <div class="sidebar-panel" aria-label="Detected letter">
+            <h3>Detected Letter</h3>
+            <div class="detected-letter-container">
+              <div class="detected-letter" id="detectedLetter" aria-live="polite">—</div>
+              <div class="confidence-container">
+                <div class="confidence-label">
+                  <span>Confidence</span>
+                  <span id="confidenceValue">0%</span>
+                </div>
+                <div class="confidence-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Detection confidence">
+                  <div class="confidence-fill" id="confidenceFill"></div>
+                </div>
+              </div>
+              <div class="hold-container" id="holdContainer" style="opacity:0;transition:opacity 0.3s ease">
+                <div class="hold-label">Hold to confirm</div>
+                <div class="hold-progress" id="holdProgress">
+                  <div class="hold-circle">
+                    <svg viewBox="0 0 36 36" aria-hidden="true">
+                      <path class="hold-bg"
+                        d="M18 2.0845
+                           a 15.9155 15.9155 0 0 1 0 31.831
+                           a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      <path class="hold-fill" id="holdFill"
+                        d="M18 2.0845
+                           a 15.9155 15.9155 0 0 1 0 31.831
+                           a 15.9155 15.9155 0 0 1 0 -31.831"
+                        stroke-dasharray="0, 100" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Top Predictions -->
+          <div class="sidebar-panel" aria-label="Top predictions">
+            <h3>Top Predictions</h3>
+            <div class="top-predictions" id="topPredictions">
+              <div class="prediction-badge">—</div>
+            </div>
+          </div>
+
+          <!-- Model Selection -->
+          <div class="sidebar-panel" aria-label="AI Model">
+            <h3>AI Model</h3>
+            <button class="model-selector-btn" id="btnSelectModel" aria-label="Choose AI model" aria-haspopup="dialog">
+              <div class="model-selector-left">
+                <span class="model-selector-icon" id="currentModelIcon">⚡</span>
+                <div class="model-selector-info">
+                  <span class="model-selector-name" id="currentModelName">Landmark MLP</span>
+                  <span class="model-selector-sub" id="currentModelSub">Fast · 1.3 MB</span>
+                </div>
+              </div>
+              <span class="model-selector-arrow">›</span>
+            </button>
+          </div>
+
+          <!-- Controls -->
+          <div class="sidebar-panel" aria-label="Camera controls">
+            <h3>Camera</h3>
+            <button class="btn btn-primary w-full mb-2" id="btnStartCamera" aria-label="Start webcam camera">
+              📷 Start Camera
+            </button>
+            <button class="btn btn-secondary w-full mb-2" id="btnStopCamera" style="display:none" aria-label="Stop webcam camera">
+              ⏹ Stop Camera
+            </button>
+            <div class="controls-info text-muted">
+              <small>Keyboard shortcuts: <strong>C</strong> clear · <strong>Space</strong> space · <strong>Backspace</strong> delete</small>
+            </div>
+          </div>
+
+          <!-- Model Info -->
+          <div class="sidebar-panel" aria-label="Model information">
+            <h3>Model Info</h3>
+            <div class="model-info">
+              <div class="info-row"><span class="text-muted">Type</span><span>Landmark MLP</span></div>
+              <div class="info-row"><span class="text-muted">Classes</span><span id="modelClasses">24</span></div>
+              <div class="info-row"><span class="text-muted">Features</span><span>63</span></div>
+              <div class="info-row"><span class="text-muted">Status</span><span id="modelStatus">Loading…</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔═══════════════════════════════════════════════════════════════╗
+       ║  PAGE 3 — LEARN (Alphabet Reference)                         ║
+       ╚═══════════════════════════════════════════════════════════════╝ -->
+  <section id="learn" class="page" aria-label="Learn ASL Alphabet">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="learn-header">
+        <h2 class="section-title"><span class="text-gradient">Learn ASL Alphabet</span></h2>
+        <p class="section-subtitle text-muted">Master the 24 static ASL fingerspelling letters. Click a letter to see details.</p>
+        <button class="btn btn-accent" id="btnPracticeMode" aria-label="Toggle practice mode">🎯 Practice Mode</button>
+      </div>
+
+      <!-- Alphabet Grid -->
+      <div class="alphabet-grid" role="list" aria-label="ASL alphabet letters">
+        <div class="letter-card" data-letter="A" role="listitem" tabindex="0"><span class="letter-char">A</span><span class="letter-name">Alpha</span></div>
+        <div class="letter-card" data-letter="B" role="listitem" tabindex="0"><span class="letter-char">B</span><span class="letter-name">Bravo</span></div>
+        <div class="letter-card" data-letter="C" role="listitem" tabindex="0"><span class="letter-char">C</span><span class="letter-name">Charlie</span></div>
+        <div class="letter-card" data-letter="D" role="listitem" tabindex="0"><span class="letter-char">D</span><span class="letter-name">Delta</span></div>
+        <div class="letter-card" data-letter="E" role="listitem" tabindex="0"><span class="letter-char">E</span><span class="letter-name">Echo</span></div>
+        <div class="letter-card" data-letter="F" role="listitem" tabindex="0"><span class="letter-char">F</span><span class="letter-name">Foxtrot</span></div>
+        <div class="letter-card" data-letter="G" role="listitem" tabindex="0"><span class="letter-char">G</span><span class="letter-name">Golf</span></div>
+        <div class="letter-card" data-letter="H" role="listitem" tabindex="0"><span class="letter-char">H</span><span class="letter-name">Hotel</span></div>
+        <div class="letter-card" data-letter="I" role="listitem" tabindex="0"><span class="letter-char">I</span><span class="letter-name">India</span></div>
+        <div class="letter-card" data-letter="K" role="listitem" tabindex="0"><span class="letter-char">K</span><span class="letter-name">Kilo</span></div>
+        <div class="letter-card" data-letter="L" role="listitem" tabindex="0"><span class="letter-char">L</span><span class="letter-name">Lima</span></div>
+        <div class="letter-card" data-letter="M" role="listitem" tabindex="0"><span class="letter-char">M</span><span class="letter-name">Mike</span></div>
+        <div class="letter-card" data-letter="N" role="listitem" tabindex="0"><span class="letter-char">N</span><span class="letter-name">November</span></div>
+        <div class="letter-card" data-letter="O" role="listitem" tabindex="0"><span class="letter-char">O</span><span class="letter-name">Oscar</span></div>
+        <div class="letter-card" data-letter="P" role="listitem" tabindex="0"><span class="letter-char">P</span><span class="letter-name">Papa</span></div>
+        <div class="letter-card" data-letter="Q" role="listitem" tabindex="0"><span class="letter-char">Q</span><span class="letter-name">Quebec</span></div>
+        <div class="letter-card" data-letter="R" role="listitem" tabindex="0"><span class="letter-char">R</span><span class="letter-name">Romeo</span></div>
+        <div class="letter-card" data-letter="S" role="listitem" tabindex="0"><span class="letter-char">S</span><span class="letter-name">Sierra</span></div>
+        <div class="letter-card" data-letter="T" role="listitem" tabindex="0"><span class="letter-char">T</span><span class="letter-name">Tango</span></div>
+        <div class="letter-card" data-letter="U" role="listitem" tabindex="0"><span class="letter-char">U</span><span class="letter-name">Uniform</span></div>
+        <div class="letter-card" data-letter="V" role="listitem" tabindex="0"><span class="letter-char">V</span><span class="letter-name">Victor</span></div>
+        <div class="letter-card" data-letter="W" role="listitem" tabindex="0"><span class="letter-char">W</span><span class="letter-name">Whiskey</span></div>
+        <div class="letter-card" data-letter="X" role="listitem" tabindex="0"><span class="letter-char">X</span><span class="letter-name">X-Ray</span></div>
+        <div class="letter-card" data-letter="Y" role="listitem" tabindex="0"><span class="letter-char">Y</span><span class="letter-name">Yankee</span></div>
+      </div>
+
+      <!-- Practice Area (hidden by default) -->
+      <div class="practice-area hidden" id="practiceArea" aria-label="Practice mode">
+        <div class="practice-header">
+          <h3>Sign this letter:</h3>
+          <div class="practice-target" id="practiceTarget" aria-live="polite">A</div>
+        </div>
+        <div class="practice-webcam">
+          <div class="webcam-container" id="practiceWebcamContainer">
+            <video id="practiceVideo" class="webcam-video" autoplay playsinline aria-label="Practice webcam feed"></video>
+            <canvas id="practiceCanvas" class="webcam-canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <div class="practice-result" id="practiceResult" aria-live="polite"></div>
+        <div class="practice-score">
+          <span class="text-muted">Score:</span>
+          <span id="practiceScore" class="score-value">0</span>
+          <span class="text-muted">/</span>
+          <span id="practiceTotal" class="score-value">0</span>
+        </div>
+        <button class="btn btn-primary" id="btnNextLetter" aria-label="Go to next letter">Next Letter →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ╔══════════════════════════════════════════════════════════════════╗
+       ║  MODEL SELECTOR MODAL                                           ║
+       ╚══════════════════════════════════════════════════════════════════╝ -->
+  <div class="modal-overlay hidden" id="modelModal" role="dialog" aria-modal="true" aria-labelledby="modelModalTitle">
+    <div class="modal-content model-modal-content">
+      <button class="modal-close btn-icon" id="modelModalClose" aria-label="Close model selector">&times;</button>
+      <h2 class="modal-letter-title" id="modelModalTitle">🤖 Choose AI Model</h2>
+      <p class="modal-letter-desc">Select the recognition engine. Available models load instantly — others are on the roadmap.</p>
+      <!-- Model cards injected by JS -->
+      <div class="model-cards" id="modelCards"></div>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════════════════════════════════╗
+       ║  LETTER DETAIL MODAL                                            ║
+       ╚══════════════════════════════════════════════════════════════════╝ -->
+  <div class="modal-overlay hidden" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="modalLetterTitle">
+    <div class="modal-content">
+      <button class="modal-close btn-icon" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="modal-letter-display" id="modalLetterDisplay" aria-hidden="true">A</div>
+      <h3 class="modal-letter-title" id="modalLetterTitle">Letter A</h3>
+      <p class="modal-letter-desc" id="modalLetterDesc">Make a fist with your thumb resting on the side of your index finger.</p>
+      <button class="btn btn-accent" id="btnPracticeLetter" aria-label="Practice this letter">🎯 Practice This Letter</button>
+    </div>
+  </div>
+
+  <!-- ╔══════════════════════════════════════════════════════════════════╗
+       ║  FOOTER                                                         ║
+       ╚══════════════════════════════════════════════════════════════════╝ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container text-center">
+      <p class="text-muted">🤟 <strong>GESTURA</strong> — Real-time Gesture Recognition</p>
+      <p class="text-muted"><small>GESTURA © 2026 · MediaPipe · PyTorch · 100% Client-Side AI</small></p>
+    </div>
+  </footer>
+
+  <!-- Application JS (ES Module) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GESTURA</string>
+    <string name="title_activity_main">GESTURA</string>
+    <string name="package_name">com.gestura.app</string>
+    <string name="custom_url_scheme">com.gestura.app</string>
+</resources>
